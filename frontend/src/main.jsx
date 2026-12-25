@@ -6,6 +6,8 @@ import api, { currentUser } from './api'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Leads from './pages/Leads'
+import LeadDetails from './pages/LeadDetails'
+import Users from './pages/Users'
 
 function Layout() {
   const user = currentUser()
@@ -23,6 +25,7 @@ function Layout() {
         <strong>Lead desk</strong>
         <NavLink to="/" end>Dashboard</NavLink>
         <NavLink to="/leads">Leads</NavLink>
+        {user.role === 'admin' && <NavLink to="/users">Users</NavLink>}
         <span className="ms-auto">{user.name} ({user.role})</span>
         <button className="btn btn-sm btn-outline-light" onClick={logout}>Log out</button>
       </nav>
@@ -38,6 +41,8 @@ createRoot(document.getElementById('root')).render(
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/leads" element={<Leads />} />
+        <Route path="/leads/:id" element={<LeadDetails />} />
+        <Route path="/users" element={<Users />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

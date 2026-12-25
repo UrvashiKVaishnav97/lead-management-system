@@ -1,16 +1,42 @@
-# Lead Management System (backend, part 1)
-Needs PHP 8.1+ (intl, mbstring, mysqli), Composer, MySQL 8.
-1. `composer create-project codeigniter4/appstarter api`
-2. Copy `backend/app` over `api/app`.
-3. In `api/app/Config/Filters.php`, add to `$aliases`: `'auth' => \App\Filters\AuthFilter::class,`
-4. Import: `mysql -u root -p < database/schema.sql`
-5. Copy `env` to `.env` and set:
+# Lead Management System
+React (Vite), Bootstrap, Axios, CodeIgniter 4 REST API, MySQL.
+
+## Prerequisites
+PHP 8.2+ (intl, mbstring, mysqli, zip), Composer, MySQL or MariaDB, Node.js 22+, Git.
+
+## Setup
+1. Import `database/schema.sql` (it creates the `lms` database).
+2. Backend:
+
+       cd api
+       composer install
+       copy env .env
+
+   Add to `.env` (change the port and password to match your MySQL):
+
        CI_ENVIRONMENT = development
-       database.default.hostname = localhost
+       database.default.hostname = 127.0.0.1
+       database.default.port = 3306
        database.default.database = lms
        database.default.username = root
-       database.default.password = your_password
+       database.default.password =
        database.default.DBDriver = MySQLi
-6. `php spark serve` (http://localhost:8080)
 
-Test logins: admin@test.com / Admin@123, user@test.com / User@123
+   Run `php spark serve` (http://localhost:8080).
+3. Frontend, in a second terminal:
+
+       cd frontend
+       npm install
+       npm run dev
+
+   Open http://localhost:5173. Vite forwards `/api` to the backend.
+
+## Sample logins (local testing only)
+- Admin: admin@test.com / Admin@123
+- User: user@test.com / User@123
+
+## Notes
+- Ownership is enforced in the API. Another user's lead returns 404.
+- Phone numbers are stored as digits, unique together with the country code.
+- CSV import columns: `name,country_code,phone,status`.
+- Optional status management is not implemented.
