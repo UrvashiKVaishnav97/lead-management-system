@@ -1,0 +1,6 @@
+:root { --bs-body-bg: #f3f6f5; --bs-body-color: #17302b; }
+.topbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .75rem 1rem; background: #0f4c43; color: #fff; }
+.topbar a { color: #cfe5df; text-decoration: none; }
+.topbar a.active { color: #fff; border-bottom: 2px solid #f2b134; }
+.panel { background: #fff; border: 1px solid #d7e2df; border-radius: 6px; padding: 1rem; }
+.btn-primary { --bs-btn-bg: #0f4c43; --bs-btn-border-color: #0f4c43; --bs-btn-hover-bg: #0a372f; --bs-btn-hover-border-color: #0a372f; }
