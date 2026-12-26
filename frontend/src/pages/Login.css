@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap');
+
+.login { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+.login h1, .login h2, .login-brand { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+.login-story { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 3rem; background: #0f4c43; color: #fff; }
+.login-brand { font-size: 1.25rem; }
+.login-story h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; max-width: 12ch; margin-bottom: 2.5rem; }
+
+/* The lead journey, drawn as a connected path */
+.login-path { list-style: none; margin: 0; padding: 0; }
+.login-path li { position: relative; padding: 0 0 1.25rem 2rem; color: #cfe5df; }
+.login-path li::before { content: ''; position: absolute; left: 0; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid #cfe5df; }
+.login-path li::after { content: ''; position: absolute; left: .35rem; top: 1.25rem; bottom: -.3rem; width: 2px; background: #3d736a; }
+.login-path li:last-child { padding-bottom: 0; color: #fff; font-weight: 600; }
+.login-path li:last-child::before { background: #f2b134; border-color: #f2b134; }
+.login-path li:last-child::after { display: none; }
+
+.login-side { display: flex; align-items: center; justify-content: center; padding: 2rem; background: #fff; }
+.login-side form { width: 100%; max-width: 380px; }
+.login-hint { color: #5b716c; margin-bottom: 1.5rem; }
+
+@media (max-width: 800px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .login-story { padding: 1.5rem; }
+  .login-story h1 { font-size: 1.75rem; margin: 0; }
+  .login-path { display: none; }
+}

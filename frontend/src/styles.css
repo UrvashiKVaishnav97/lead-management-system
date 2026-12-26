@@ -1,6 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap');
+
 :root { --bs-body-bg: #f3f6f5; --bs-body-color: #17302b; }
-.topbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .75rem 1rem; background: #0f4c43; color: #fff; }
-.topbar a { color: #cfe5df; text-decoration: none; }
-.topbar a.active { color: #fff; border-bottom: 2px solid #f2b134; }
-.panel { background: #fff; border: 1px solid #d7e2df; border-radius: 6px; padding: 1rem; }
-.btn-primary { --bs-btn-bg: #0f4c43; --bs-btn-border-color: #0f4c43; --bs-btn-hover-bg: #0a372f; --bs-btn-hover-border-color: #0a372f; }
+h1, h2, .topbar strong { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .75rem 1.5rem; background: #0f4c43; color: #fff; }
+.topbar strong { font-size: 1.25rem; margin-right: 1rem; }
+.topbar a { color: #cfe5df; text-decoration: none; padding: .35rem .85rem; border-radius: 2rem; }
+.topbar a:hover { color: #fff; }
+.topbar a.active { background: #fff; color: #0f4c43; font-weight: 600; }
+
+.panel { background: #fff; border: 1px solid #d7e2df; border-radius: 10px; padding: 1.25rem; }
+.btn-primary { --bs-btn-bg: #0f4c43; --bs-btn-border-color: #0f4c43; --bs-btn-hover-bg: #0a372f; --bs-btn-hover-border-color: #0a372f; --bs-btn-active-bg: #0a372f; --bs-btn-disabled-bg: #0f4c43; --bs-btn-disabled-border-color: #0f4c43; }
+
+.table { --bs-table-hover-bg: #f3f8f6; }
+.table th { color: #5b716c; font-weight: 600; font-size: .9rem; }
+.table td { padding-top: .8rem; padding-bottom: .8rem; }
+.table a { color: #0f4c43; font-weight: 600; text-decoration: none; }
+.table a:hover { text-decoration: underline; }
+
+.status { display: inline-block; padding: .2rem .7rem; border-radius: 2rem; font-size: .85rem; white-space: nowrap; background: #e6eeec; }
+.status-new { background: #e3eefc; color: #174a8b; }
+.status-contacted { background: #eee8fb; color: #4b2e91; }
+.status-interested { background: #fff1d6; color: #7a4d00; }
+.status-follow-up { background: #ffe5d9; color: #8a3413; }
+.status-converted { background: #dcf2e3; color: #17603a; }
+.status-not-interested { background: #ececec; color: #4f4f4f; }
